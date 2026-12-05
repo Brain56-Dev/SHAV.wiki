@@ -1,0 +1,78 @@
+# Установка и запуск
+
+## Из архива релиза
+
+Каждый релиз публикует `shav-<версия>.tar.gz`, базу сигнатур, `SHA256SUMS`
+и `manifest.json`:
+
+```sh
+tar -xzf shav-4.3.0.tar.gz
+cd SHAV
+./shav version            # версии связки и ядер
+./shav selftest           # самопроверка трёх ядер
+./shav scan ~/Downloads   # первый скан
+./shav tui                # консольный интерфейс
+./shav gui                # GTK3, если есть python3-gi
+```
+
+Rust- и C++-ядра уже собраны; для пересборки — `./build.sh` (нужны `rustc`,
+`g++`). Python-ядро работает всегда, если есть `python3` (3.8+).
+
+## Установка в систему
+
+```sh
+./install.sh              # в ~/.local/bin, без root
+./install.sh --system     # в /usr/local, нужен root
+./install.sh --with-timer # плюс systemd-таймер еженедельного скана
+shav doctor               # что доступно: ядра, GUI, таймеры
+```
+
+Arch: `makepkg -si` по `PKGBUILD` из репозитория.
+
+## Пути
+
+| Путь | Что там |
+|---|---|
+| `~/.config/shav/shav.conf` | настройки `key=value` |
+| `~/.local/share/shav/db/signatures.db` | база сигнатур |
+| `~/.local/state/shav/quarantine/` | карантин и `manifest.db` |
+| `~/.local/state/shav/logs/` | журналы: `scan.jsonl`, `plugins.log`, отчёты плагинов |
+| `~/.local/state/shav/plugins/` | состояние плагинов (`index`, `disabled`) |
+
+Переопределяются переменными `SHAV_CONF`, `SHAV_DB`, `SHAV_STATE`, каталог
+комплекта — `SHAV_HOME`, каталог пользовательских плагинов — `SHAV_PLUGINS`.
+
+## База сигнатур
+
+```sh
+shav net sources          # открытые источники и зеркала
+shav net doctor           # проверить доступность адресов
+shav net fetch            # скачать сырьё в $SHAV_STATE/dbsrc
+shav net build            # собрать базу (дедуп, манифест, подпись)
+shav db migrate           # перевести базу в SQLite
+shav db verify            # проверить целостность
+```
+
+## Настройки, которые чаще всего меняют
+
+```sh
+shav conf set scan_max_file_mb=500
+shav conf set scan_heuristics=entropy,elf,zip,tar,pe
+shav conf set engine_default=rs       # быстрый Rust-скан
+shav conf set notify_cmd="notify-send shav \"$SHAV_NOTIFY_MSG\""
+```
+
+## Коды выхода
+
+| Код | Значение |
+|---|---|
+| 0 | находок нет |
+| 1 | есть находки |
+| 2 | ошибка (нет ядра, нет базы, неверные аргументы) |
+| 3 | сработал `--fail-on <severity>` |
+
+## Что дальше
+
+- [Плагины](Plugin-API) — расширить поведение без правки ядра.
+- [Архитектура](Architecture) — понять, где что лежит.
+- [Разработка](Development-and-Tests) — собрать из исходников и прогнать тесты.
