@@ -6,7 +6,7 @@
 и `manifest.json`:
 
 ```sh
-tar -xzf shav-4.3.0.tar.gz
+tar -xzf shav-4.3.1.tar.gz
 cd SHAV
 ./shav version            # версии связки и ядер
 ./shav selftest           # самопроверка трёх ядер
