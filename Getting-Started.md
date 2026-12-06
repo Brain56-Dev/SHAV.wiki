@@ -6,7 +6,7 @@
 и `manifest.json`:
 
 ```sh
-tar -xzf shav-4.5.0.tar.gz
+tar -xzf shav-4.5.1.tar.gz
 cd SHAV
 ./shav version            # версии связки и ядер
 ./shav selftest           # самопроверка трёх ядер
@@ -36,7 +36,7 @@ Arch: `makepkg -si` по `PKGBUILD` из репозитория.
 | `~/.config/shav/shav.conf` | настройки `key=value` |
 | `~/.local/share/shav/db/signatures.db` | база сигнатур |
 | `~/.local/state/shav/quarantine/` | карантин и `manifest.db` |
-| `~/.local/state/shav/logs/` | журналы: `scan.jsonl`, `plugins.log`, отчёты плагинов |
+| `~/.local/state/shav/logs/` | журнал запусков `ДДММГГГГ-runN.log`; `scan.jsonl`, `plugins.log`, отчёты плагинов |
 | `~/.local/state/shav/plugins/` | состояние плагинов (`index`, `disabled`) |
 
 Переопределяются переменными `SHAV_CONF`, `SHAV_DB`, `SHAV_STATE`, каталог
@@ -61,6 +61,25 @@ shav conf set scan_heuristics=entropy,elf,zip,tar,pe
 shav conf set engine_default=rs       # быстрый Rust-скан
 shav conf set notify_cmd="notify-send shav \"$SHAV_NOTIFY_MSG\""
 ```
+
+## Журнал запусков
+
+Каждый запуск `shav` (CLI, `gui`, `tui`, пункт меню) пишет свой файл
+`logs/ДДММГГГГ-runN.log` — дата и номер запуска за день. Внутри шапка
+(версия, argv, cwd, pid, ядро, пользователь) и строки `start`, `cmd`,
+`scan`/`check`, `err`, `exit`.
+
+```sh
+shav logs path            # где журналы
+shav logs list [N]        # последние N файлов
+shav logs tail [N] [файл] # хвост журнала
+shav logs open            # открыть каталог
+shav logs clean [N]       # оставить N последних
+```
+
+Каталог: `log_dir` из conf → `SHAV_LOGDIR` → `logs/` рядом с комплектом →
+`~/.local/state/shav/logs`. Ключи: `log_enabled=1`, `log_level=info`,
+`log_keep=50` (сколько файлов хранить), `log_dir=`.
 
 ## Коды выхода
 

@@ -2,7 +2,7 @@
 
 Сигнатурный антивирус для Linux: скан файловой системы, база сигнатур,
 карантин, журналы и отчёты, открытые источники сигнатур, плагины, TUI и GUI.
-Текущая версия — **4.5.0** (плагины API 2 и документация).
+Текущая версия — **4.5.1** (журналы запусков, GUI 1.1 и значок установки).
 
 Репозиторий: <https://github.com/Brain56-Dev/SHAV> ·
 Релизы: <https://github.com/Brain56-Dev/SHAV/releases>
@@ -21,6 +21,20 @@
 - [Сеть и источники](Network-and-Sources) — `net doctor|sources|fetch|build|update`.
 - [Разработка и тесты](Development-and-Tests) — сборка, сьют, отладка, стиль.
 - [Релизы](Release-Process) — версии, тег, CI, публикация.
+
+## Что нового в 4.5.1
+
+- **Журнал запусков** `logs/ДДММГГГГ-runN.log`: шапка (версия, argv, cwd,
+  pid, ядро), строки `start`, `cmd`, `scan`, `check`, `err`, `exit`;
+  команда `shav logs path|list|tail|open|clean|line`; ключи `log_enabled`,
+  `log_level`, `log_keep`, `log_dir`.
+- **GUI (GTK3) 1.1:** исправлен `TypeError` в «Обзоре», кнопки
+  «Обзор папки…»/«Обзор файла…», настройки по 7 вкладкам с поиском,
+  `Ctrl+R` и `Ctrl+1…8`, страницы строятся по требованию.
+- **TUI:** окно «Обзор» клавишей `O`, заработали модалки
+  (`m_input`/`m_confirm`/`m_pager`/`m_pick`); 361 действие.
+- **Установка:** `assets/shav.svg`, `shav.desktop` в меню и ярлык на рабочем
+  столе (с `gio metadata::trusted`).
 
 ## Что нового в 4.5.0
 
