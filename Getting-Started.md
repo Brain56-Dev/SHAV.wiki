@@ -8,7 +8,7 @@
 ```sh
 tar -xzf shav-4.5.1.tar.gz
 cd SHAV
-./shav version            # версии связки и ядер
+./shav version            # связка и версии каждого ядра (они разные)
 ./shav selftest           # самопроверка трёх ядер
 ./shav scan ~/Downloads   # первый скан
 ./shav tui                # консольный интерфейс
