@@ -6,7 +6,7 @@
 и `manifest.json`:
 
 ```sh
-tar -xzf shav-4.3.1.tar.gz
+tar -xzf shav-4.5.0.tar.gz
 cd SHAV
 ./shav version            # версии связки и ядер
 ./shav selftest           # самопроверка трёх ядер
@@ -70,6 +70,20 @@ shav conf set notify_cmd="notify-send shav \"$SHAV_NOTIFY_MSG\""
 | 1 | есть находки |
 | 2 | ошибка (нет ядра, нет базы, неверные аргументы) |
 | 3 | сработал `--fail-on <severity>` |
+
+## Windows (бета)
+
+Портативная сборка для Windows не публикуется в релизах: она собирается
+локально и лежит в `dist-win/` (каталог в `.gitignore`).
+
+```sh
+sh tools/mkwin.sh          # в Linux/WSL → dist-win/shav-<версия>-win64.zip
+```
+
+Внутри — Python embeddable, `shav.cmd`, `shav.py`, ядро `core-py`, база, конфиг
+и каталог плагинов. Работают `scan`, `check`, `db`, `plugin`, `stats`,
+`doctor`, `net`, `selftest`. Не работают sh-хуки плагинов, TUI и GUI,
+ядра C++/Rust. Подробности — `win/README-WINDOWS.md` в репозитории.
 
 ## Что дальше
 
