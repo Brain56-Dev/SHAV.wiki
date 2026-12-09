@@ -2,7 +2,7 @@
 
 Сигнатурный антивирус для Linux: скан файловой системы, база сигнатур,
 карантин, журналы и отчёты, открытые источники сигнатур, плагины, TUI и GUI.
-Текущая версия — **4.6.4-signatures** (база из открытых IOC).
+Текущая версия — **6.0-alpha** (демон shavd и протокол «Обитель»).
 
 Репозиторий: <https://github.com/Brain56-Dev/SHAV> ·
 Релизы: <https://github.com/Brain56-Dev/SHAV/releases>
@@ -22,13 +22,25 @@
 - [Разработка и тесты](Development-and-Tests) — сборка, сьют, отладка, стиль.
 - [Релизы](Release-Process) — версии, тег, CI, публикация.
 
-## Что нового в 4.6.1
+## Что нового в 6.0-alpha
 
-- **У ядер свои версии**, они не повторяют версию связки: shav-core-py
-  2.1.1, shav-scan 0.5.1, shav-db 0.5.1; связка — 4.6.1.
-- Релиз связки версии ядер не поднимает: меняем только то ядро, которое
-  действительно менялось.
-- shav version печатает связку и каждое ядро отдельной строкой.
+Первый этап дорожной карты **«Обитель»**: появляется демон `shavd` — единая
+точка доступа клиентов к истории вердиктов и фоновым операциям.
+
+- **daemon/shavd.py** — asyncio-демон на unix-socket
+  (`$XDG_RUNTIME_DIR/shav.sock`), JSON-сообщения `\n`-терминатором:
+  `ping`, `subscribe` (поток событий), `stats`, `events`, `history`,
+  `record`, `scan`, `action`, `shutdown`. Только stdlib.
+- **sqlite-история** `$SHAV_STATE/history.db` (WAL): `verdicts`, `events`,
+  `file_history`; паспорт файла — первый/последний раз, изменения, доверие.
+  Самовыход через `--idle` (по умолчанию 1800 с).
+- **CLI**: `shav daemon start|status|stop|logs [N]|rpc <json>`,
+  `shav history <sha256|md5>`, `shav doctor --deep`. Демон опционален:
+  без него CLI/GUI/TUI работают как раньше (subprocess).
+- В alpha `scan` и `action` — тонкие заглушки над существующим CLI
+  (`shav scan --json`); serve-ядра и настоящий undo — этапы 6.0-beta/6.0-rc
+  (план — `docs/roadmap-6.0.md` в репозитории).
+- Тесты: секция 28 (демон поднимается, rpc ping/stats/history, stop).
 
 ## Что нового в 4.6.4-signatures
 
@@ -42,11 +54,6 @@
 
 - shav db verify перестал сыпать FutureWarning в stderr: regex теперь
   проверяются трансляцией POSIX ERE (как в ядре), а не напрямую.
-
-## Что нового в 4.6.1
-
-- У ядер свои версии: shav-core-py 2.1.1, shav-scan 0.5.1,
-  shav-db 0.5.1; связка — своя.
 
 ## Что нового в 4.6.0
 
@@ -107,6 +114,8 @@ shav plugin new my_hook      # заготовка своего плагина
 shav plugin doctor           # диагностика плагинов
 shav db info                 # база: формат, сигнатуры
 shav net sources             # открытые источники
+shav daemon start            # демон shavd (фоном)
+shav history <sha256>        # паспорт файла (через демон)
 shav tui                     # консольный интерфейс
 ```
 
