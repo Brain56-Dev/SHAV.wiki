@@ -2,7 +2,7 @@
 
 Сигнатурный антивирус для Linux: скан файловой системы, база сигнатур,
 карантин, журналы и отчёты, открытые источники сигнатур, плагины, TUI и GUI.
-Текущая версия — **6.0** (stable: демон shavd проходит метрики приёмки).
+Текущая версия — **6.1** (GUI GTK4 + libadwaita).
 
 Репозиторий: <https://github.com/Brain56-Dev/SHAV> ·
 Релизы: <https://github.com/Brain56-Dev/SHAV/releases>
@@ -21,6 +21,23 @@
 - [Сеть и источники](Network-and-Sources) — `net doctor|sources|fetch|build|update`.
 - [Разработка и тесты](Development-and-Tests) — сборка, сьют, отладка, стиль.
 - [Релизы](Release-Process) — версии, тег, CI, публикация.
+
+## Что нового в 6.1
+
+Полноценный GUI на **GTK4 + libadwaita** (переход с GTK3), по пункту 5
+«Обители».
+
+- **gui/ разбит по файлам**: `main.py` (Adw.Application, тёмная тема),
+  `window.py` (Adw.NavigationSplitView + Stack), `backend.py`
+  (**единственное** место связи: shavd-socket JSON + fallback CLI),
+  `protocol.py`, `styles.py`, `widgets.py` (ColumnView-фабрика).
+- **12 страниц**: dashboard, scan, threats, quarantine, database, log,
+  **live** (камера наблюдения), **timeline** (лента времени),
+  **passport** (паспорт файла), **anatomy** (анатомия находки),
+  settings, about.
+- Ни одна страница не вызывает subprocess напрямую — только backend.py.
+- Старый GTK3 сохранён в `gui/legacy/` (fallback); `shav gui` выбирает GTK4.
+- Зависимости: `python3-gi`, `gir1.2-gtk-4.0`, `gir1.2-adw-1`.
 
 ## Что нового в 6.0 (stable)
 
