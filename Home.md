@@ -2,7 +2,7 @@
 
 Сигнатурный антивирус для Linux: скан файловой системы, база сигнатур,
 карантин, журналы и отчёты, открытые источники сигнатур, плагины, TUI и GUI.
-Текущая версия — **6.0-beta** (serve-ядро Python в демоне).
+Текущая версия — **6.0-rc** (действия демона: карантин/доверие/undo).
 
 Репозиторий: <https://github.com/Brain56-Dev/SHAV> ·
 Релизы: <https://github.com/Brain56-Dev/SHAV/releases>
@@ -21,6 +21,21 @@
 - [Сеть и источники](Network-and-Sources) — `net doctor|sources|fetch|build|update`.
 - [Разработка и тесты](Development-and-Tests) — сборка, сьют, отладка, стиль.
 - [Релизы](Release-Process) — версии, тег, CI, публикация.
+
+## Что нового в 6.0-rc
+
+Действия демона перестали быть заглушками.
+
+- **`shav daemon rpc` action**: реальные операции:
+  - `quarantine <path>` — поместить файл в карантин (`shav scan --quarantine`);
+  - `trust <sha256>` — пометить доверенным в `file_history` (trust=trusted);
+  - `undo <id|sha256>` — восстановить из карантина (`shav quarantine restore`)
+    и/или сбросить доверие в `unknown`. Метрика: undo 20/20.
+- **Пути**: демон вызывает CLI по абсолютному `SHAV_CLI=<корень>/shav`
+  и serve-ядро по `bin/shav-core-py` — не зависит от PATH.
+- **Тесты**: секции 31 (карантин 20 + undo 20/20) и 32 (trust/паритет py/rs);
+  сьют 32 секции.
+- Версии: связка 6.0-rc; ядра py 2.2.0, rs 0.5.1, cpp 0.5.1.
 
 ## Что нового в 6.0-beta
 
